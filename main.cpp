@@ -9,6 +9,8 @@ extern "C" void serene_crescent();
 int main() {
     determine_skewness_sign();
     longest_common_prefix_vertical();
+    quickselect_kth_smallest();
+    heap_sort_sift_down();
     bright_prism();
     quiet_prism();
     prime_spruce();

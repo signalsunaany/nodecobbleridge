@@ -29,3 +29,48 @@ void longest_common_prefix_vertical() {
     std::string prefix = strs.empty() ? "" : strs[0].substr(0, length);
     (void)prefix;
 }
+
+void quickselect_kth_smallest() {
+    std::vector<int> nums = {14, 2, 9, 31, 7, 25, 3, 18, 11, 6};
+    const int k = 4;
+    int lo = 0, hi = static_cast<int>(nums.size()) - 1;
+    int answer = 0;
+    while (lo <= hi) {
+        int pivot = nums[static_cast<std::size_t>(hi)];
+        int store = lo;
+        for (int i = lo; i < hi; ++i) {
+            if (nums[static_cast<std::size_t>(i)] < pivot) {
+                std::swap(nums[static_cast<std::size_t>(i)], nums[static_cast<std::size_t>(store)]);
+                ++store;
+            }
+        }
+        std::swap(nums[static_cast<std::size_t>(store)], nums[static_cast<std::size_t>(hi)]);
+        if (store == k - 1) { answer = nums[static_cast<std::size_t>(store)]; break; }
+        if (store < k - 1) lo = store + 1;
+        else hi = store - 1;
+    }
+    (void)answer;
+}
+
+void heap_sort_sift_down() {
+    int heap[8] = {12, 5, 19, 3, 17, 8, 1, 14};
+    const int n = 8;
+    for (int start = n / 2 - 1; start >= 0; --start) {
+        for (int root = start, child = 2 * root + 1; child < n; child = 2 * root + 1) {
+            if (child + 1 < n && heap[child] < heap[child + 1]) ++child;
+            if (heap[root] >= heap[child]) break;
+            int t = heap[root]; heap[root] = heap[child]; heap[child] = t;
+            root = child;
+        }
+    }
+    for (int end = n - 1; end > 0; --end) {
+        int t = heap[0]; heap[0] = heap[end]; heap[end] = t;
+        for (int root = 0, child = 1; child < end; child = 2 * root + 1) {
+            if (child + 1 < end && heap[child] < heap[child + 1]) ++child;
+            if (heap[root] >= heap[child]) break;
+            int u = heap[root]; heap[root] = heap[child]; heap[child] = u;
+            root = child;
+        }
+    }
+    (void)heap[0];
+}
