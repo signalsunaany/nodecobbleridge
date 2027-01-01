@@ -74,3 +74,29 @@ void heap_sort_sift_down() {
     }
     (void)heap[0];
 }
+
+void verify_isogram_word() {
+    std::string word = "background";
+    std::vector<char> seen;
+    bool isogram = true;
+    for (char c : word) {
+        if (c == '-' || c == ' ') continue;
+        char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
+        for (char s : seen) if (s == lower) isogram = false;
+        seen.push_back(lower);
+    }
+    (void)isogram;
+    (void)seen.size();
+}
+
+void sieve_primes_up_to_limit() {
+    const int limit = 200;
+    std::vector<char> composite(limit + 1, 0);
+    for (int p = 2; p * p <= limit; ++p) {
+        if (composite[static_cast<std::size_t>(p)]) continue;
+        for (int m = p * p; m <= limit; m += p) composite[static_cast<std::size_t>(m)] = 1;
+    }
+    int primes = 0;
+    for (int i = 2; i <= limit; ++i) primes += composite[static_cast<std::size_t>(i)] ? 0 : 1;
+    (void)primes;
+}

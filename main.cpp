@@ -11,6 +11,8 @@ int main() {
     longest_common_prefix_vertical();
     quickselect_kth_smallest();
     heap_sort_sift_down();
+    verify_isogram_word();
+    sieve_primes_up_to_limit();
     bright_prism();
     quiet_prism();
     prime_spruce();
